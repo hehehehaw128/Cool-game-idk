@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dungeon Escape Game</title>
+  <style>
+    body {
+      background: #111;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #game {
+      width: 600px;
+      margin: auto;
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    button {
+      display: block;
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #444;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #666;
+    }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <h2>DUNGEON ESCAPE</h2>
+    <p id="text"></p>
+    <div id="choices"></div>
+  </div>
+
+  <script>
+    const textElement = document.getElementById("text");
+    const choicesElement = document.getElementById("choices");
+
+    function show(text, options) {
+      textElement.innerText = text;
+      choicesElement.innerHTML = "";
+      options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt.text;
+        btn.onclick = opt.action;
+        choicesElement.appendChild(btn);
+      });
+    }
+
+    function start() {
+      show(
+        "You wake up in a dark dungeon. A wooden door, a chest, and a small hole are in the room.",
+        [
+          { text: "Open the door", action: door },
+          { text: "Check the chest", action: chest },
+          { text: "Crawl into the hole", action: hole }
+        ]
+      );
+    }
+
+    function door() {
+      show(
+        "The door creaks open. A guard spots you and charges!",
+        [
+          { text: "Fight", action: fightGuard },
+          { text: "Run!", action: runAway }
+        ]
+      );
+    }
+
+    function chest() {
+      show(
+        "Inside the chest you find a rusty sword and a small key.",
+        [
+          { text: "Take items and open the door", action: door },
+          { text: "Crawl into the hole", action: hole }
+        ]
+      );
+    }
+
+    function hole() {
+      show(
+        "You crawl through the hole into a tunnel. It splits left and right.",
+        [
+          { text: "Go left", action: leftPath },
+          { text: "Go right", action: rightPath }
+        ]
+      );
+    }
+
+    function fightGuard() {
+      show(
+        "You fight bravely! With luck on your side, the guard is defeated. A staircase leads upward.",
+        [
+          { text: "Climb the stairs", action: freedom }
+        ]
+      );
+    }
+
+    function runAway() {
+      show(
+        "You trip while running and the guard catches you. Game Over.",
+        [
+          { text: "Restart", action: start }
+        ]
+      );
+    }
+
+    function leftPath() {
+      show(
+        "The left tunnel collapses behind you. Ahead, a glowing door appears.",
+        [
+          { text: "Open the glowing door", action: freedom }
+        ]
+      );
+    }
+
+    function rightPath() {
+      show(
+        "You run into a dead end filled with spiders. They swarm you. Game Over.",
+        [
+          { text: "Restart", action: start }
+        ]
+      );
+    }
+
+    function freedom() {
+      show(
+        "You step into the sunlight. You escaped the dungeon! YOU WIN!",
+        [
+          { text: "Play Again", action: start }
+        ]
+      );
+    }
+
+    start();
+  </script>
+</body>
+</html>
